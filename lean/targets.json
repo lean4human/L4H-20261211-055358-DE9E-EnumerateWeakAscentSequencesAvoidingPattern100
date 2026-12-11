@@ -24,6 +24,30 @@
           "value": "用三个整数参数递推计算每个长度的规避弱上升序列数，涵盖空字。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty list has default access zero and vacuous index conditions. The root of the positive-length tree is the one-letter word zero. The first sum vanishes for zero allowed smaller values, and the second sum includes the maximum and append-bound endpoints.",
+        "correspondence": {
+          "conclusion": "For every natural-number length the cardinality is the specified numerical recurrence at the root state, with the zero case equal to one.",
+          "correspondence": "One-based paper indices become zero-based list indices. The recurrence uses the number of allowed letters below the maximum, their number below the last letter, and the slack of the append bound over the maximum. The two finite sums cover the disjoint legal-append families.",
+          "definitions": "Pages one and two define nonnegative weak ascent words, weak ascent as a non-strict adjacent comparison, the singleton empty word, and avoidance as absence of an order-isomorphic subsequence.",
+          "hypotheses": "The target requires the length, initial zero when nonempty, prefix weak ascent upper bounds and absence of the three-index pattern. Each condition is encoded directly in the counted list subtype.",
+          "reviewer": "site-review-7GLu31710IcX97b-NzUF3Ls6pDWthC4ZW7slrUvmZ8k",
+          "scope": "The pattern one zero zero is an independent enumeration within the eight cases in the original open question. Conjecture Three dot One and its fixed proof concern pattern two one zero. The paper supplies the original request and initial counts, and the present formulation supplies the recurrence.",
+          "source_statement": "The opening of Section Three, page fifteen, asks to enumerate the remaining cases of length three. Table Two explicitly includes pattern one zero zero with its first ten positive-length counts."
+        },
+        "dependencies": "The target imports Mathlib and uses natural-number recursion, list access, finite ranges and sums, and cardinality. The fixed proof of the separate pattern two one zero does not supply the pattern one zero zero recurrence.",
+        "domains": "Words are lists of natural numbers and all indices, lengths and recurrence parameters are natural numbers. The positional upper bound is at most the zero-based index, so every fixed-length class is finite.",
+        "evidence": {
+          "audit_sha256": "b007bede704b5ac7d8d776dcc31e94b6d1a63854b25799d3d4b5cb16a77a0f49",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f33112b225a452f31e560d0e7a6d299b1591dda8057d1a9e2bd672ba0b331de3"
+        },
+        "nonvacuity": "Every length has the all-zero word. At positive length the root exists, and each legal append gives a distinct child whose deletion recovers its unique parent. The claim demands exact counts for every length.",
+        "preparer": "site-publication-808b1417b463889d1d28d6dfa63212ad9887f82b",
+        "reviewer": "site-review-7GLu31710IcX97b-NzUF3Ls6pDWthC4ZW7slrUvmZ8k",
+        "source_sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843",
+        "target_digest": "45c9ce5485ca0d0409ab370a86af8651fcbe349c4ae571be8571ed245885aa2a"
+      },
       "source": {
         "authors": [
           "Beáta Bényi",
@@ -36,7 +60,7 @@
         "revision": "808b1417b463889d1d28d6dfa63212ad9887f82b",
         "sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45c9ce5485ca0d0409ab370a86af8651fcbe349c4ae571be8571ed245885aa2a"
     }
   }
