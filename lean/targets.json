@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055358-DE9E-EnumerateWeakAscentSequencesAvoidingPattern100",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the number $w_{100}(n)$ of weak ascent sequences of each length $n\\ge 0$ that avoid the pattern $100$. Prove the following recurrence for this enumeration. For nonnegative integers $t,u,d,h$, define $F_t(u,d,h)$ by\n\n$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$\n\nHere $\\mathbf{1}_{d\\le r}$ is one when $d\\le r$ and zero otherwise, and the first sum is empty when $u=0$. Show that $w_{100}(0)=1$ and that $w_{100}(n)=F_{n-1}(0,0,1)$ for every $n\\ge 1$.",
+          "title": "Enumerating weak ascent sequences that avoid the pattern 100",
+          "value": "A recurrence on three integer parameters gives the exact number of avoiding weak ascent sequences at every length, including the empty word."
+        },
+        "zh": {
+          "statement": "求每个长度 $n\\ge 0$ 下规避模式 $100$ 的弱上升序列数 $w_{100}(n)$。证明以下递推给出所求计数。对非负整数 $t,u,d,h$，定义 $F_t(u,d,h)$ 如下。\n\n$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$\n\n其中，$d\\le r$ 时 $\\mathbf{1}_{d\\le r}$ 为一，否则为零。$u=0$ 时第一项求和为空。证明 $w_{100}(0)=1$，且对每个 $n\\ge 1$ 都有 $w_{100}(n)=F_{n-1}(0,0,1)$。",
+          "title": "枚举规避模式 100 的弱上升序列",
+          "value": "用三个整数参数递推计算每个长度的规避弱上升序列数，涵盖空字。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Beáta Bényi",
+          "Toufik Mansour",
+          "José L. Ramírez"
+        ],
+        "locator": "The opening question in Section Three and the row for the pattern one zero zero in Table Two, page fifteen. See Section One, pages one and two, for the definitions.",
+        "path": "README.md",
+        "prior_credit": "The three authors posed the enumeration and tabulated the first ten positive-length counts. This formulation derives a recurrence for the requested counts.",
+        "revision": "808b1417b463889d1d28d6dfa63212ad9887f82b",
+        "sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843"
+      },
+      "state": "preparing",
+      "target_digest": "45c9ce5485ca0d0409ab370a86af8651fcbe349c4ae571be8571ed245885aa2a"
+    }
+  }
 }
