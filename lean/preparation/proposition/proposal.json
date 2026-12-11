@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A nonempty word $x=x_1\\cdots x_n$ of nonnegative integers is a weak ascent sequence if $x_1=0$ and $x_i\\le 1+\\operatorname{wasc}(x_1\\cdots x_{i-1})$ for each $2\\le i\\le n$.",
+      "id": "weak-ascent-word",
+      "lean_fragment": "let isWeakAscent (x : List ℕ) : Prop :=\n    x.getD 0 0 = 0 ∧\n      ∀ i : ℕ, 0 < i → i < x.length →\n        x.getD i 0 ≤\n          ((Finset.range (i - 1)).filter\n            (fun j => x.getD j 0 ≤ x.getD (j + 1) 0)).card + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a word $y=y_1\\cdots y_\\ell$, $\\operatorname{wasc}(y)$ counts the indices $1\\le j<\\ell$ with $y_j\\le y_{j+1}$.",
+      "id": "weak-ascent-count",
+      "lean_fragment": "((Finset.range (i - 1)).filter\n            (fun j => x.getD j 0 ≤ x.getD (j + 1) 0)).card + 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word avoids $100$ if there are no indices $1\\le i<j<k\\le n$ with $x_j=x_k<x_i$.",
+      "id": "avoidance-100",
+      "lean_fragment": "let avoids100 (x : List ℕ) : Prop :=\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < x.length ∧\n      x.getD j 0 < x.getD i 0 ∧ x.getD j 0 = x.getD k 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "F_0(u,d,h) &= 1,",
+      "id": "recurrence-base",
+      "lean_fragment": "(fun _ _ _ => 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$\n\nHere $\\mathbf{1}_{d\\le r}$ is one when $d\\le r$ and zero otherwise, and the first sum is empty when $u=0$.",
+      "id": "recurrence-below-maximum",
+      "lean_fragment": "(Finset.range u).sum (fun r =>\n          previous (u - 1) r (h + (if d ≤ r then 1 else 0)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$",
+      "id": "recurrence-at-or-above-maximum",
+      "lean_fragment": "(Finset.range (h + 1)).sum (fun j =>\n          previous (u + j) (u + j) (h + 1 - j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty word is the unique weak ascent sequence of length zero.",
+      "id": "empty-count",
+      "lean_fragment": "match n with\n      | 0 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that $w_{100}(0)=1$ and that $w_{100}(n)=F_{n-1}(0,0,1)$ for every $n\\ge 1$.",
+      "id": "all-length-count",
+      "lean_fragment": "∀ n : ℕ,\n    Nat.card {x : List ℕ // x.length = n ∧ isWeakAscent x ∧ avoids100 x} =\n      match n with\n      | 0 => 1\n      | t + 1 => countFromLabel t 0 0 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-808b1417b463889d1d28d6dfa63212ad9887f82b",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies an exact integer recurrence using three state parameters and the number of remaining extension steps. It asks for the full count at every length, including the empty word. The two sums correspond to appending a legal letter below the current maximum or a letter at least as large as the maximum.",
+      "credit": "Beáta Bényi, Toufik Mansour and José L. Ramírez posed the enumeration and tabulated its first ten positive-length counts in Section Three of their 2024 article. The recurrence was derived for the present formulation. The fixed Trureturing theorem addresses the separate pattern two one zero.",
+      "motivation": "The authors enumerate several short patterns in weak ascent sequences and ask for the enumerations of the remaining patterns of length three. The counts for the pattern one zero zero form one of their separate open cases.",
+      "statement": "Determine the number $w_{100}(n)$ of weak ascent sequences of each length $n\\ge 0$ that avoid the pattern $100$. Prove the following recurrence for this enumeration. For nonnegative integers $t,u,d,h$, define $F_t(u,d,h)$ by\n\n$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$\n\nHere $\\mathbf{1}_{d\\le r}$ is one when $d\\le r$ and zero otherwise, and the first sum is empty when $u=0$. Show that $w_{100}(0)=1$ and that $w_{100}(n)=F_{n-1}(0,0,1)$ for every $n\\ge 1$.",
+      "title": "Enumerating weak ascent sequences that avoid the pattern 100"
+    },
+    "zh": {
+      "contribution": "本目标用三个非负整数状态参数及剩余追加步数定义精确递推，要求计算每个长度的规避序列数，包括空字。两项求和分别对应追加小于当前最大项的允许值和追加不小于当前最大项的允许值。",
+      "credit": "Beáta Bényi、Toufik Mansour 与 José L. Ramírez 在二〇二四年的论文第三节提出枚举问题并列出前十个正长度的计数。本次整理推导上述递推，固定的 Trureturing 定理回答同篇论文中的模式二一零子问。",
+      "motivation": "原作者研究弱上升序列对短模式的规避计数，并在第三节询问其余长度为三的模式的枚举。模式一零零在表二中独立占一行，是其中可单独回答的计数问题。",
+      "statement": "求每个长度 $n\\ge 0$ 下规避模式 $100$ 的弱上升序列数 $w_{100}(n)$。证明以下递推给出所求计数。对非负整数 $t,u,d,h$，定义 $F_t(u,d,h)$ 如下。\n\n$$\n\\begin{aligned}\nF_0(u,d,h) &= 1,\\\\\nF_{t+1}(u,d,h)\n  &= \\sum_{r=0}^{u-1} F_t\\bigl(u-1,r,h+\\mathbf{1}_{d\\le r}\\bigr)\\\\\n  &\\quad+\\sum_{j=0}^{h} F_t(u+j,u+j,h+1-j).\n\\end{aligned}\n$$\n\n其中，$d\\le r$ 时 $\\mathbf{1}_{d\\le r}$ 为一，否则为零。$u=0$ 时第一项求和为空。证明 $w_{100}(0)=1$，且对每个 $n\\ge 1$ 都有 $w_{100}(n)=F_{n-1}(0,0,1)$。",
+      "title": "枚举规避模式 100 的弱上升序列"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055358-DE9E-EnumerateWeakAscentSequencesAvoidingPattern100",
+  "review_scope": {
+    "boundary_cases": "The empty list has default access zero and vacuous index conditions. The root of the positive-length tree is the one-letter word zero. The first sum vanishes for zero allowed smaller values, and the second sum includes the maximum and append-bound endpoints.",
+    "correspondence": {
+      "conclusion": "For every natural-number length the cardinality is the specified numerical recurrence at the root state, with the zero case equal to one.",
+      "correspondence": "One-based paper indices become zero-based list indices. The recurrence uses the number of allowed letters below the maximum, their number below the last letter, and the slack of the append bound over the maximum. The two finite sums cover the disjoint legal-append families.",
+      "definitions": "Pages one and two define nonnegative weak ascent words, weak ascent as a non-strict adjacent comparison, the singleton empty word, and avoidance as absence of an order-isomorphic subsequence.",
+      "hypotheses": "The target requires the length, initial zero when nonempty, prefix weak ascent upper bounds and absence of the three-index pattern. Each condition is encoded directly in the counted list subtype.",
+      "reviewer": "site-review-7GLu31710IcX97b-NzUF3Ls6pDWthC4ZW7slrUvmZ8k",
+      "scope": "The pattern one zero zero is an independent enumeration within the eight cases in the original open question. Conjecture Three dot One and its fixed proof concern pattern two one zero. The paper supplies the original request and initial counts, and the present formulation supplies the recurrence.",
+      "source_statement": "The opening of Section Three, page fifteen, asks to enumerate the remaining cases of length three. Table Two explicitly includes pattern one zero zero with its first ten positive-length counts."
+    },
+    "dependencies": "The target imports Mathlib and uses natural-number recursion, list access, finite ranges and sums, and cardinality. The fixed proof of the separate pattern two one zero does not supply the pattern one zero zero recurrence.",
+    "domains": "Words are lists of natural numbers and all indices, lengths and recurrence parameters are natural numbers. The positional upper bound is at most the zero-based index, so every fixed-length class is finite.",
+    "nonvacuity": "Every length has the all-zero word. At positive length the root exists, and each legal append gives a distinct child whose deletion recovers its unique parent. The claim demands exact counts for every length.",
+    "preparer": "site-publication-808b1417b463889d1d28d6dfa63212ad9887f82b",
+    "reviewer": "site-review-7GLu31710IcX97b-NzUF3Ls6pDWthC4ZW7slrUvmZ8k",
+    "source_sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843",
+    "target_digest": "45c9ce5485ca0d0409ab370a86af8651fcbe349c4ae571be8571ed245885aa2a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Beáta Bényi",
+      "Toufik Mansour",
+      "José L. Ramírez"
+    ],
+    "locator": "The opening question in Section Three and the row for the pattern one zero zero in Table Two, page fifteen. See Section One, pages one and two, for the definitions.",
+    "path": "README.md",
+    "prior_credit": "The three authors posed the enumeration and tabulated the first ten positive-length counts. This formulation derives a recurrence for the requested counts.",
+    "revision": "808b1417b463889d1d28d6dfa63212ad9887f82b",
+    "sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843"
+  },
+  "source_digest": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843",
+  "sources": {
+    "README.md": {
+      "sha256": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let isWeakAscent (x : List ℕ) : Prop :=\n    x.getD 0 0 = 0 ∧\n      ∀ i : ℕ, 0 < i → i < x.length →\n        x.getD i 0 ≤\n          ((Finset.range (i - 1)).filter\n            (fun j => x.getD j 0 ≤ x.getD (j + 1) 0)).card + 1\n  let avoids100 (x : List ℕ) : Prop :=\n    ¬ ∃ i j k : ℕ, i < j ∧ j < k ∧ k < x.length ∧\n      x.getD j 0 < x.getD i 0 ∧ x.getD j 0 = x.getD k 0\n  let countFromLabel : ℕ → ℕ → ℕ → ℕ → ℕ :=\n    Nat.rec (motive := fun _ => ℕ → ℕ → ℕ → ℕ)\n      (fun _ _ _ => 1)\n      (fun _ previous u d h =>\n        (Finset.range u).sum (fun r =>\n          previous (u - 1) r (h + (if d ≤ r then 1 else 0))) +\n        (Finset.range (h + 1)).sum (fun j =>\n          previous (u + j) (u + j) (h + 1 - j)))\n  ∀ n : ℕ,\n    Nat.card {x : List ℕ // x.length = n ∧ isWeakAscent x ∧ avoids100 x} =\n      match n with\n      | 0 => 1\n      | t + 1 => countFromLabel t 0 0 1\n",
+    "state": "preparing",
+    "target_digest": "45c9ce5485ca0d0409ab370a86af8651fcbe349c4ae571be8571ed245885aa2a"
+  },
+  "target_id": "proposition"
+}

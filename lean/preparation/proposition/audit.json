@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-letter word has no later index. The empty list returns zero from the initial default access and satisfies the later-index condition vacuously.",
+      "clause": "weak-ascent-word",
+      "conclusion": "The list predicate is equivalent to the source definition on nonempty words, with the upper bound given by the previous prefix count plus one.",
+      "definitions": "The zero-based list access at index zero is the first letter, and the filtered finite range computes the weak ascent count of the strictly earlier prefix.",
+      "dependencies": "List access, list length, finite ranges and the order on natural numbers are the only data needed for this predicate.",
+      "hypotheses": "At every index strictly above zero and below the list length the bound applies. The first letter is required to be zero.",
+      "nonvacuity": "The single letter zero is a valid word, and all-zero words exist at every length in the ambient weak ascent class.",
+      "quantifiers": "The ambient words are lists of natural numbers and the condition ranges over every later index of a nonempty word.",
+      "scope_and_credit": "Page one of the 2024 paper defines the class. The registered predicate implements its nonnegative domain and empty-word convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With a prefix of length one, the adjacency range is empty and the next letter may be zero or one.",
+      "clause": "weak-ascent-count",
+      "conclusion": "The finite range has exactly the adjacency starts in the earlier prefix, and its filtered cardinality plus one equals the stated upper bound.",
+      "definitions": "The weak ascent statistic counts adjacent pairs in nondecreasing order, with equal adjacent letters included.",
+      "dependencies": "Natural-number subtraction and finite cardinality implement the prefix index shift without counting any adjacent pair outside it.",
+      "hypotheses": "The enclosing bound assumes a positive index below the list length, ensuring both reads in every filtered pair lie in the prefix.",
+      "nonvacuity": "For the prefix consisting of two zeros, the single adjacent pair contributes one weak ascent, as in the paper.",
+      "quantifiers": "For a finite prefix of length i, the zero-based candidate adjacency starts range from zero through i minus two.",
+      "scope_and_credit": "The statistic is taken from the definition on page one of the original article, including the non-strict comparison.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below three cannot contain such a triple. At length three, the weak ascent word zero one zero still avoids the pattern.",
+      "clause": "avoidance-100",
+      "conclusion": "The negated existential in Lean precisely excludes every occurrence of the stated pattern, including nonconsecutive subsequences.",
+      "definitions": "Order isomorphism for the word one zero zero requires the last two values to be equal and strictly below the first value.",
+      "dependencies": "The condition only uses the natural-number strict order, equality and in-bounds list membership through indices.",
+      "hypotheses": "The last-index bound and the two strict index inequalities guarantee that all three accesses are inside the list.",
+      "nonvacuity": "The weak ascent word zero one zero zero contains the forbidden pattern at its last three positions, while all-zero words avoid it.",
+      "quantifiers": "All triples of natural-number indices are considered subject to their strict order and the final index being inside the list.",
+      "scope_and_credit": "The general pattern definition on pages one and two and the pattern in Table Two on page fifteen determine this clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-depth value is one even when a state coordinate is zero or the state is unreachable from a valid word.",
+      "clause": "recurrence-base",
+      "conclusion": "The zero-stage function returns one independently of all three state parameters, matching the displayed base case.",
+      "definitions": "The function is defined by recursion on the remaining depth with three natural-number state arguments.",
+      "dependencies": "The base branch of Nat.rec requires no combinatorial theorem to define the number.",
+      "hypotheses": "No reachability hypothesis is needed for the definition at depth zero. Reachability matters only in interpreting descendant counts.",
+      "nonvacuity": "For a valid prefix there is exactly one extension by zero further letters, namely the prefix itself.",
+      "quantifiers": "The recurrence starts at remaining depth zero for every triple of nonnegative integer parameters.",
+      "scope_and_credit": "The numerical recurrence is supplied by the current formulation. The original authors asked for the enumeration and gave initial counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When u is zero there is no such rank, so the sum is empty. Otherwise u minus one is an ordinary natural-number decrement.",
+      "clause": "recurrence-below-maximum",
+      "conclusion": "Appending the allowed value of rank r removes that value, keeps r allowed values below the new last letter, and increases the weak ascent bound precisely when d is at most r.",
+      "definitions": "For a valid nonempty prefix, u counts the nonforbidden values below the maximum, d counts those below its last letter, and h is the append bound minus the maximum.",
+      "dependencies": "The count sums over distinct ranks in a finite ordered set and uses the recursive count one depth lower with the stated three coordinates.",
+      "hypotheses": "A value below the maximum can be appended exactly when it has never previously occurred after a greater letter. The last letter is outside this allowed set.",
+      "nonvacuity": "For the valid prefix zero one, the value zero is an admissible smaller append, so this branch is realized in the generating tree.",
+      "quantifiers": "Depth and all three state coordinates are natural numbers. The first summation ranges over each rank strictly below u.",
+      "scope_and_credit": "This is the new encoding of one family of legal extensions of the original pattern-100 class. The paper does not state this recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Offset zero repeats the previous maximum, and offset h reaches the old append bound. The new slack is at least one for both endpoints and every intermediate offset.",
+      "clause": "recurrence-at-or-above-maximum",
+      "conclusion": "The append increases the bound by one, leaves the forbidden set unchanged, and adds j newly allowed smaller values. Both rank coordinates become u plus j and the remaining slack becomes h plus one minus j.",
+      "definitions": "Writing the prefix maximum as M and its append bound as H gives h as H minus M. The chosen new letter is M plus the offset.",
+      "dependencies": "The finite range of size h plus one includes both endpoints, and natural subtraction in the third coordinate gives the exact nonnegative slack.",
+      "hypotheses": "All previously forbidden values are below M. A letter between M and H inclusive is legal and is at least the current last letter.",
+      "nonvacuity": "From the one-letter prefix zero, both zero and one are such appends and give two distinct valid length-two words.",
+      "quantifiers": "The second summation ranges over every natural-number offset from zero through h inclusive at each successor depth.",
+      "scope_and_credit": "The second family of extensions and its state update are derived for this formulation of the paper’s enumeration question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no use of a negative depth in the zero branch; the empty object is treated separately.",
+      "clause": "empty-count",
+      "conclusion": "Consequently the counted subtype at length zero contains exactly one element, agreeing with the zero branch of the displayed enumeration.",
+      "definitions": "The objects counted are lists of natural numbers of the given length that satisfy the weak ascent and avoidance predicates.",
+      "dependencies": "Only the list length and default-access conventions and the ordinary cardinality of a singleton are needed.",
+      "hypotheses": "A list of length zero is the empty list, whose default first access is zero and for which the later-index condition and forbidden triple are absent.",
+      "nonvacuity": "The empty list itself witnesses membership and the list-length restriction forces uniqueness.",
+      "quantifiers": "The universal length quantifier includes zero, independently of all positive lengths.",
+      "scope_and_credit": "Page one explicitly sets the zero-length class to the singleton empty word. Pattern avoidance does not remove this object.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero length matches the separate singleton case. At length one the recursion has depth zero and returns one. The positive-length branch does not require a subtraction at zero.",
+      "clause": "all-length-count",
+      "conclusion": "At positive length the unique one-letter root has state zero, zero, one. Every child appends exactly one admissible value, and removing the final letter gives its unique parent. Thus the asserted equality is the full enumeration by the two sums at depth n minus one.",
+      "definitions": "The left side counts exactly those lists with the fixed length, weak ascent condition and pattern avoidance. The right side is the numerical recursion interpreted at the root label.",
+      "dependencies": "The target relies on basic natural-number recursion, finite sums and cardinality of a finite subtype. A formal proof must establish the legal-extension partition, state updates, and induction on remaining depth.",
+      "hypotheses": "Every positive-length valid word begins with zero. For each fixed length the bound at zero-based position i is at most i, ensuring the subtype is finite.",
+      "nonvacuity": "The all-zero list is valid for each length, and the first ten positive-length counts recorded by the authors range from one to 568412.",
+      "quantifiers": "The proposition universally quantifies over every natural-number length; no asymptotic qualification or finite cutoff is imposed.",
+      "scope_and_credit": "Section Three and Table Two on page fifteen pose this independent enumeration. The recurrence is the current formulation and the fixed Trureturing theorem about pattern 210 addresses Conjecture Three dot One separately.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "f33112b225a452f31e560d0e7a6d299b1591dda8057d1a9e2bd672ba0b331de3",
+  "repository": "lean4human/L4H-20261211-055358-DE9E-EnumerateWeakAscentSequencesAvoidingPattern100",
+  "reviewer_operation": "site-review-7GLu31710IcX97b-NzUF3Ls6pDWthC4ZW7slrUvmZ8k",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original authors explicitly ask for the enumerations of the remaining eight patterns of length three on page fifteen and give a separate row for pattern one zero zero. Pages one and two completely define the class, including the empty word and the subsequence relation. The frozen target preserves precisely this class and counts it at every length. The new recurrence is a specified method for computing all these counts. Its first summation runs over allowed smaller letters and its second over letters between the current maximum and the append bound inclusive. The labels update exactly as the corresponding legal append changes the forbidden set, last letter and weak ascent bound. Removing the final letter gives the unique parent, so the recurrence addresses the entire enumeration. The original paper tabulates ten positive-length values and does not assert the new recurrence. The separately recorded theorem for pattern two one zero has a distinct count at length five and belongs to Conjecture Three dot One. No missing case or altered hypothesis was found in the original question, actual bilingual request, frozen manuscript, or Lean target.",
+  "source_digest": "faa34589e51f9090d0400e7c004518165d3ec10258d337d071c4e195a22fd843",
+  "target_id": "proposition"
+}
